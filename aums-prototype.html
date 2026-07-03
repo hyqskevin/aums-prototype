@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+body { background: #0f1115; color: #e4e6eb; }
+.page { width: 1280px; height: 720px; padding: 20px; position: relative; }
+
+/* Sidebar */
+.sidebar { position: absolute; left: 0; top: 0; width: 200px; height: 100%; background: #1a1d23; border-right: 1px solid #2a2d35; padding: 20px 0; }
+.sidebar-title { font-size: 18px; font-weight: 700; padding: 0 20px 20px; color: #fff; border-bottom: 1px solid #2a2d35; }
+.nav-item { padding: 12px 20px; font-size: 14px; color: #9ca3af; cursor: pointer; }
+.nav-item:hover, .nav-item.active { color: #60a5fa; background: #1e293b; }
+
+/* Main Content */
+.main { margin-left: 200px; padding: 24px; }
+.page-title { font-size: 24px; font-weight: 700; margin-bottom: 24px; }
+
+/* Stat Cards */
+.stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: #1a1d23; border: 1px solid #2a2d35; border-radius: 12px; padding: 20px; }
+.stat-label { font-size: 12px; color: #9ca3af; text-transform: uppercase; margin-bottom: 8px; }
+.stat-value { font-size: 28px; font-weight: 700; color: #fff; }
+.stat-sub { font-size: 12px; color: #60a5fa; margin-top: 4px; }
+
+/* Heatmap */
+.heatmap-section { background: #1a1d23; border: 1px solid #2a2d35; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+.heatmap-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+.heatmap-grid { display: grid; grid-template-columns: repeat(52, 1fr); gap: 3px; }
+.heatmap-cell { height: 12px; border-radius: 2px; }
+.heatmap-cell.empty { background: #1e293b; }
+.heatmap-cell.low { background: #0e4429; }
+.heatmap-cell.medium { background: #006d32; }
+.heatmap-cell.high { background: #26a641; }
+.heatmap-cell.hot { background: #39d353; }
+.heatmap-legend { display: flex; gap: 12px; margin-top: 12px; font-size: 12px; color: #9ca3af; align-items: center; }
+
+/* Agent Cards */
+.agent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.agent-card { background: #1a1d23; border: 1px solid #2a2d35; border-radius: 12px; padding: 20px; }
+.agent-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.agent-icon { width: 40px; height: 40px; border-radius: 10px; background: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.agent-name { font-size: 16px; font-weight: 600; }
+.agent-status { font-size: 12px; color: #4ade80; }
+.agent-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.agent-stat { text-align: center; }
+.agent-stat-num { font-size: 20px; font-weight: 700; }
+.agent-stat-label { font-size: 11px; color: #9ca3af; }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { text-align: left; padding: 12px 16px; font-size: 12px; color: #9ca3af; text-transform: uppercase; border-bottom: 1px solid #2a2d35; }
+.data-table td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #1e293b; }
+.data-table tr:hover td { background: #1e293b; }
+.tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+.tag-green { background: #064e3b; color: #34d399; }
+.tag-blue { background: #1e3a5f; color: #60a5fa; }
+.tag-purple { background: #3b1f5f; color: #a78bfa; }
+.tag-orange { background: #5c3d1e; color: #fbbf24; }
+</style>
+</head>
+<body>
+
+<!-- Page 1: Dashboard -->
+<div data-document-role="page" data-label="Dashboard 总览">
+<div class="sidebar">
+  <div class="sidebar-title">🤖 Agent Hub</div>
+  <div class="nav-item active">📊 Dashboard</div>
+  <div class="nav-item">🤖 Agents</div>
+  <div class="nav-item">⚡ Skills</div>
+  <div class="nav-item">🔌 Plugins</div>
+  <div class="nav-item">📡 MCP</div>
+  <div class="nav-item">💬 Sessions</div>
+  <div class="nav-item">🧠 Memory</div>
+  <div class="nav-item">⚙️ Settings</div>
+</div>
+<div class="main">
+  <div class="page-title">Dashboard 总览</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Agents</div>
+      <div class="stat-value">6</div>
+      <div class="stat-sub">Active</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Skills</div>
+      <div class="stat-value">196</div>
+      <div class="stat-sub">Installed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Plugins</div>
+      <div class="stat-value">28+</div>
+      <div class="stat-sub">MCP & Plugins</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sessions</div>
+      <div class="stat-value">336</div>
+      <div class="stat-sub">Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Memory</div>
+      <div class="stat-value">91.8%</div>
+      <div class="stat-sub">Used</div>
+    </div>
+  </div>
+  <div class="heatmap-section">
+    <div class="heatmap-title">Activity Heatmap</div>
+    <div class="heatmap-grid">
+      <div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell low"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div>
+      <div class="heatmap-cell hot"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell high"></div>
+      <div class="heatmap-cell medium"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div>
+      <div class="heatmap-cell empty"></div><div class="heatmap-cell low"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div><div class="heatmap-cell high"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell low"></div><div class="heatmap-cell empty"></div><div class="heatmap-cell medium"></div><div class="heatmap-cell high"></div><div class="heatmap-cell hot"></div>
+    </div>
+    <div class="heatmap-legend">
+      <span>Less</span>
+      <div class="heatmap-cell empty" style="width:12px;height:12px;"></div>
+      <div class="heatmap-cell low" style="width:12px;height:12px;"></div>
+      <div class="heatmap-cell medium" style="width:12px;height:12px;"></div>
+      <div class="heatmap-cell high" style="width:12px;height:12px;"></div>
+      <div class="heatmap-cell hot" style="width:12px;height:12px;"></div>
+      <span>More</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Page 2: Agent List -->
+<div data-document-role="page" data-label="Agent 列表">
+<div class="sidebar">
+  <div class="sidebar-title">🤖 Agent Hub</div>
+  <div class="nav-item">📊 Dashboard</div>
+  <div class="nav-item active">🤖 Agents</div>
+  <div class="nav-item">⚡ Skills</div>
+  <div class="nav-item">🔌 Plugins</div>
+  <div class="nav-item">📡 MCP</div>
+  <div class="nav-item">💬 Sessions</div>
+  <div class="nav-item">🧠 Memory</div>
+  <div class="nav-item">⚙️ Settings</div>
+</div>
+<div class="main">
+  <div class="page-title">Agent 列表</div>
+  <div class="agent-grid">
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-icon">K</div>
+        <div>
+          <div class="agent-name">Kimi (Daimon)</div>
+          <div class="agent-status">● Active</div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat"><div class="agent-stat-num">81</div><div class="agent-stat-label">Skills</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">15</div><div class="agent-stat-label">MCP</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">1</div><div class="agent-stat-label">Sessions</div></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-icon" style="background:#8b5cf6;">C</div>
+        <div>
+          <div class="agent-name">ClaudeCode</div>
+          <div class="agent-status">● Active</div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat"><div class="agent-stat-num">6</div><div class="agent-stat-label">Skills</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">5</div><div class="agent-stat-label">Plugins</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">0</div><div class="agent-stat-label">Sessions</div></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-icon" style="background:#f59e0b;">X</div>
+        <div>
+          <div class="agent-name">Codex</div>
+          <div class="agent-status">● Active</div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat"><div class="agent-stat-num">4</div><div class="agent-stat-label">Skills</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">14</div><div class="agent-stat-label">Plugins</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">15</div><div class="agent-stat-label">Sessions</div></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-icon" style="background:#ec4899;">H</div>
+        <div>
+          <div class="agent-name">Hermes</div>
+          <div class="agent-status">● Active</div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat"><div class="agent-stat-num">54</div><div class="agent-stat-label">Skills</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">8</div><div class="agent-stat-label">MCP</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">320</div><div class="agent-stat-label">Sessions</div></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-icon" style="background:#10b981;">O</div>
+        <div>
+          <div class="agent-name">OpenClaw</div>
+          <div class="agent-status">● Active</div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat"><div class="agent-stat-num">1</div><div class="agent-stat-label">Skills</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">2</div><div class="agent-stat-label">Plugins</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">-</div><div class="agent-stat-label">Sessions</div></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-icon" style="background:#6366f1;">Q</div>
+        <div>
+          <div class="agent-name">QClaw</div>
+          <div class="agent-status">● Active</div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat"><div class="agent-stat-num">45</div><div class="agent-stat-label">Skills</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">2</div><div class="agent-stat-label">Plugins</div></div>
+        <div class="agent-stat"><div class="agent-stat-num">-</div><div class="agent-stat-label">Sessions</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Page 3: Skills Management -->
+<div data-document-role="page" data-label="Skills 管理">
+<div class="sidebar">
+  <div class="sidebar-title">🤖 Agent Hub</div>
+  <div class="nav-item">📊 Dashboard</div>
+  <div class="nav-item">🤖 Agents</div>
+  <div class="nav-item active">⚡ Skills</div>
+  <div class="nav-item">🔌 Plugins</div>
+  <div class="nav-item">📡 MCP</div>
+  <div class="nav-item">💬 Sessions</div>
+  <div class="nav-item">🧠 Memory</div>
+  <div class="nav-item">⚙️ Settings</div>
+</div>
+<div class="main">
+  <div class="page-title">Skills 管理</div>
+  <div class="heatmap-section" style="padding:0;overflow:hidden;">
+    <table class="data-table">
+      <tr><th>Skill</th><th>Category</th><th>Installed In</th><th>Status</th></tr>
+      <tr><td>xhs-daily-crawler</td><td>Data</td><td>Kimi</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>stock-assistant</td><td>Finance</td><td>Kimi, Hermes</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>pre-market-sentiment</td><td>Finance</td><td>Kimi</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>seo-audit</td><td>Dev</td><td>Kimi, Hermes</td><td><span class="tag tag-blue">Available</span></td></tr>
+      <tr><td>swarm-coding</td><td>Dev</td><td>Kimi</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>content-research-writer</td><td>Writing</td><td>Kimi, Hermes</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>deep-research-swarm</td><td>Research</td><td>Kimi, Hermes</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>github-mcp</td><td>Dev</td><td>Kimi</td><td><span class="tag tag-purple">MCP</span></td></tr>
+      <tr><td>canva-mcp</td><td>Design</td><td>Kimi</td><td><span class="tag tag-purple">MCP</span></td></tr>
+      <tr><td>supabase</td><td>Dev</td><td>Kimi</td><td><span class="tag tag-purple">MCP</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- Page 4: Sessions -->
+<div data-document-role="page" data-label="Sessions 统计">
+<div class="sidebar">
+  <div class="sidebar-title">🤖 Agent Hub</div>
+  <div class="nav-item">📊 Dashboard</div>
+  <div class="nav-item">🤖 Agents</div>
+  <div class="nav-item">⚡ Skills</div>
+  <div class="nav-item">🔌 Plugins</div>
+  <div class="nav-item">📡 MCP</div>
+  <div class="nav-item active">💬 Sessions</div>
+  <div class="nav-item">🧠 Memory</div>
+  <div class="nav-item">⚙️ Settings</div>
+</div>
+<div class="main">
+  <div class="page-title">Sessions 统计</div>
+  <div class="heatmap-section" style="padding:0;overflow:hidden;">
+    <table class="data-table">
+      <tr><th>Session</th><th>Agent</th><th>Messages</th><th>Last Active</th><th>Status</th></tr>
+      <tr><td>tide 开发</td><td>Kimi</td><td>561</td><td>2h ago</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>xhs_crawler 抓取</td><td>Kimi</td><td>409</td><td>1d ago</td><td><span class="tag tag-orange">Archived</span></td></tr>
+      <tr><td>superpowers 安装</td><td>Kimi</td><td>203</td><td>1d ago</td><td><span class="tag tag-orange">Archived</span></td></tr>
+      <tr><td>工作</td><td>Hermes</td><td>200</td><td>2d ago</td><td><span class="tag tag-orange">Archived</span></td></tr>
+      <tr><td>default</td><td>Kimi</td><td>180</td><td>1d ago</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td>投研助手</td><td>Kimi</td><td>150</td><td>3d ago</td><td><span class="tag tag-orange">Archived</span></td></tr>
+      <tr><td>市场监控</td><td>Hermes</td><td>120</td><td>2d ago</td><td><span class="tag tag-orange">Archived</span></td></tr>
+      <tr><td>Stock</td><td>Hermes</td><td>100</td><td>2d ago</td><td><span class="tag tag-orange">Archived</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+</body>
+</html>
